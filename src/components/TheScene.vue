@@ -1,29 +1,25 @@
 <script setup>
   import { ref } from 'vue';
   import '../aframe/clickable.js';
+  import TheOcean from './TheOcean.vue';
 
   import TheCameraRig from './TheCameraRig.vue';
 
   const allAssetsLoaded = ref(false);
-  const color = ref('tomato');
 </script>
 
 <template>
   <a-scene
-    background="color: black;"
+    background="color: #82C8E5;"
+    fog="type: linear;color: #82C8E5; near: 30; far: 60;"
+    stats
   >
 
     <a-assets @loaded="allAssetsLoaded = true">
-
     </a-assets>
 
     <template v-if="allAssetsLoaded">
-      <a-box
-        position="0 0 -5"
-        :color="color"
-        clickable
-        @click="color = 'blue'"
-      ></a-box>
+      <TheOcean/>
     </template>
 
     <TheCameraRig />
